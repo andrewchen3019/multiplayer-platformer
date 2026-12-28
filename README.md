@@ -1,62 +1,76 @@
-# multiplayer-platformer
-A real-time multiplayer 2D platformer built with Node.js, Express, and Socket.IO — featuring procedural world generation, synchronized physics, live chat, and an in-game store with weapons and power-ups.
+# Multiplayer Platformer
 
-A fast-paced real-time multiplayer platformer built with Node.js, Express, and Socket.IO.
-Players connect to a shared procedurally generated world, collect coins, purchase upgrades, and engage in combat using various weapons and abilities — all rendered client-side via the HTML5 Canvas API.
+A real-time multiplayer platformer that runs in the browser. Players share one randomly generated world, collect coins, buy upgrades and battle each other.
 
-# 🚀 Features
+I wrote this project from scratch in 2024, without the use of AI agents. There is no game engine or front-end framework: the physics, collisions, rendering and multiplayer sync are all plain JavaScript. See [Project history](#project-history) for later changes.
 
-Multiplayer in real time — Socket.IO handles low-latency bidirectional communication for smooth player updates.
+![Two players on a platform, with chat and an event log at the side](docs/gameplay.jpg)
 
-Procedural world generation — Platforms, coins, and spikes are randomly generated on the server for a unique layout each game.
+## Features
 
-Player synchronization — Server-authoritative model keeps all player positions and actions in sync with interpolation on the client for smoother visuals.
+- **Shared world:** everyone who joins plays in the same randomly generated map of platforms, coins and spikes
+- **Real-time multiplayer:** movement, shots and collected coins are sent to every player as they happen
+- **Combat:** buy a gun, click to aim and shoot, and knock out opponents who start with five hearts
+- **Store:** spend coins on speed, potions, revives, a gun and ammo
+- **Chat and event log:** talk to other players and see every hit and death
+- **Characters:** choose from eight skins
 
-Physics and collision — Basic gravity, jumping, and collision detection implemented client-side for responsive controls.
+## Run it locally
 
-Combat system — Players can purchase and use items such as:
+You need [Node.js](https://nodejs.org) installed.
 
-Guns (with ammo tracking)
+```bash
+git clone https://github.com/andrewchen3019/multiplayer-platformer.git
+cd multiplayer-platformer
+npm install
+node index.js
+```
 
-Bombs and assassins (in progress)
+Open http://localhost:3000 in your browser. To play with a second player, open the same address in another window. Set the `PORT` environment variable to use a different port.
 
-Teleporters and portals (in progress)
+To enter the game, type a username and the Pledge of Allegiance shown on screen, then pick a skin. Use a different username for each player.
 
-Speed boosts, potions, and revives
+## Controls
 
-In-game store and economy — Collect coins and spend them on upgrades directly in the UI.
+| Action | Control |
+| --- | --- |
+| Move | Left and right arrow keys |
+| Jump | Up arrow or space |
+| Shoot (after buying the gun) | Click where you want to aim |
+| Use a potion | Click the potion button at the top right of the game |
+| Open the store | Click **Store** in the sidebar |
 
-Chat system — Integrated text chat using WebSockets for player communication.
+A revive is used automatically when you run out of hearts.
 
-Custom skins and themes — Player avatars (e.g., historical figures or animals) plus optional “America Mode” visuals and music.
+## How it works
 
-# 🧩 Architecture
-Server (index.js, users.js)
+The server generates the world when it starts and sends the same copy to every player who joins. After that, it only passes along changes.
 
-Built on Express for static file serving.
+Each browser runs its own physics and sends its position to the server 20 times a second. The server forwards it to the other players, whose browsers move that character smoothly toward the new position instead of jumping straight to it.
 
-Uses Socket.IO for player connection management and real-time events:
+| File | Purpose |
+| --- | --- |
+| `index.js` | Web server, world generation and multiplayer events |
+| `users.js` | List of connected players and their state |
+| `public/main.js` | Physics, collisions, drawing, store, combat and chat |
+| `public/index.html`, `public/style.css` | Page layout and styling |
 
-joinRoom, disconnect, changeValue, shoot, endBullet, etc.
+Built with Node.js, Express, Socket.IO and the HTML5 Canvas API.
 
-Handles procedural generation of platforms, coins, and spikes.
+## Not finished yet
 
-Maintains authoritative player state and broadcasts updates to all clients.
+- **Bomb:** it can be bought and counts down, but the explosion currently crashes the server. Buying it also does not deduct any coins.
+- **Bomb booster, teleporter, teleporter portals, assassin and assassination booster:** these are listed in the store but cannot be bought and have no effect.
 
-Runs on a single Node.js process; scalable to multiple rooms with minimal refactor.
+## Possible improvements
 
-Client (public/index.html, main.js, style.css)
+- **Move by time, not by frame.** The physics advance once per frame, so the game runs twice as fast on a 120 Hz screen as on a 60 Hz one.
+- **Let the server decide.** Each browser reports its own position and hits, and the server trusts it. Checking these on the server would prevent cheating.
+- **Give every coin an ID.** Coins are identified by their place in a list, so two players collecting coins at the same moment could remove the wrong one.
+- **Only load what is nearby.** Every browser checks every platform in the world on each frame. Splitting the world into regions would cut most of that work.
 
-Uses HTML5 Canvas for rendering the world and all dynamic entities.
+## Project history
 
-Client physics engine handles:
-
-Gravity, jump arcs, and collision detection.
-
-Rendering of other players with interpolation for smooth movement.
-
-UI components built in vanilla JavaScript (no framework):
-
-In-game HUD, chat, overlays, and store menus.
-
-Uses simple event-based state updates from the server via Socket.IO.
+- **2024:** written from scratch, without the use of AI agents
+- **2025:** minor edits
+- **December 2026:** small fix to shooting and a rewritten README, both done with AI assistance

@@ -547,6 +547,7 @@ function game() {
 
 // smoother updates: store target state and interpolate each frame
 socket.on("changeIt", ({ id, x, y, xvel, xacc, yvel, yacc }) => {
+  if (id === socket.id) return; // ignore our own updates, or our bullets hit us
   for (let i = 0; i < otherPlayers.length; i++) {
     if (otherPlayers[i].id == id) {
       // set a target and timestamp; do not teleport immediately
@@ -850,8 +851,8 @@ canvas.addEventListener("click", (ev) => {
     $id("bullet-num").innerHTML = gunAmmo;
 
     const rect = canvas.getBoundingClientRect();
-    const clickX = ev.clientX - rect.left; // x inside canvas (0..canvas.width)
-    const clickY = ev.clientY - rect.top; // y inside canvas (0..canvas.height)
+    const clickX = (ev.clientX - rect.left) * (canvas.width / rect.width); // x inside canvas (0..canvas.width)
+    const clickY = (ev.clientY - rect.top) * (canvas.height / rect.height); // y inside canvas (0..canvas.height)
 
     // convert canvas pixel to world coordinates
     const worldX = player.x - canvas.width / 2 + clickX;

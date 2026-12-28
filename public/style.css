@@ -47,6 +47,15 @@ body {
   align-items: flex-end;
   z-index: 99;
 }
+/* Let clicks pass through these layers to the canvas so players can shoot */
+#items-overlay,
+#slideshow-overlay,
+#america-overlay {
+  pointer-events: none;
+}
+#items-overlay button {
+  pointer-events: auto;
+}
 .side-button {
   outline: 0;
   background-color: #fff;
