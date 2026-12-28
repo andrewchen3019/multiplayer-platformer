@@ -2,7 +2,7 @@
 
 A real-time multiplayer platformer that runs in the browser. Players share one randomly generated world, collect coins, buy upgrades and battle each other.
 
-I wrote this project from scratch in 2024, without the use of AI agents. That includes the game engine: the physics, collisions, rendering and multiplayer sync are all my own plain JavaScript, with no existing engine or front-end framework. See [Project history](#project-history) for later changes.
+I wrote this project from scratch, without the use of AI agents. I drafted it in 2022 and completed it in 2024. The game engine is custom too: the physics, collisions, rendering and multiplayer sync are all my own plain JavaScript, with no existing engine or front-end framework. See [Project history](#project-history) for later changes.
 
 ![Two players on a platform, with chat and an event log at the side](docs/gameplay.jpg)
 
@@ -71,6 +71,7 @@ Built with Node.js, Express, Socket.IO and the HTML5 Canvas API.
 
 ## Project history
 
-- **2024:** written from scratch, without the use of AI agents
-- **2025:** minor edits
+- **2022:** first draft
+- **2024:** completed the game, written from scratch without the use of AI agents
+- **2025:** minor changes
 - **December 2026:** small fix to shooting and a rewritten README, both done with AI assistance
