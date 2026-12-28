@@ -2,7 +2,7 @@
 
 A real-time multiplayer platformer that runs in the browser. Players share one randomly generated world, collect coins, buy upgrades and battle each other.
 
-I wrote this project from scratch in 2024, without the use of AI agents. There is no game engine or front-end framework: the physics, collisions, rendering and multiplayer sync are all plain JavaScript. See [Project history](#project-history) for later changes.
+I wrote this project from scratch in 2024, without the use of AI agents. That includes the game engine: the physics, collisions, rendering and multiplayer sync are all my own plain JavaScript, with no existing engine or front-end framework. See [Project history](#project-history) for later changes.
 
 ![Two players on a platform, with chat and an event log at the side](docs/gameplay.jpg)
 
